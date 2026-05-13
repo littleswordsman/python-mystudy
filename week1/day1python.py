@@ -6,7 +6,7 @@ print(message)
 message = "hello python"
 print(message)
 
-age = "16"
+age = int(16)
 print(age)
 
 # 字符串
