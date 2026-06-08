@@ -1,7 +1,7 @@
 # Day 13-14：学生成绩管理系统 v2 + 第 2 周复盘
 
-> 日期：2026-05-28
-> 状态：部分完成（综合练习 3/4，题4 留待明天）
+> 日期：2026-05-28 ~ 2026-05-29
+> 状态：✅ 完成（题4 完整系统整合完成，cli.py 的 print/交互细节明天精修）
 
 ---
 
@@ -105,14 +105,54 @@ main()                   # ❌ 没传参数 → TypeError
 
 ### 下个方向
 
-- 完成题 4（完整系统整合）
+- ✅ 题 4 已完成（4 文件架构：models / services / cli / main）
 - 进入第 3 周：文件读写 + 异常处理 + 面向对象
+
+---
+
+## 题 4：完整学生成绩管理系统 v2（2026-05-29 完成）
+
+### 项目架构（4 文件）
+
+| 文件 | 职责 | 函数数 |
+|------|------|:--:|
+| `models.py` | 初始数据定义 | 0 |
+| `services.py` | 核心业务逻辑（增删改查/统计），不写 input/print | 13 |
+| `cli.py` | 菜单 + 用户交互（input/print），调用 services | 2 |
+| `main.py` | 程序入口 | 0 |
+
+### services.py 函数清单
+
+| 函数 | 功能 | 状态 |
+|------|------|:--:|
+| `add_student` | 添加学生（deepcopy，返回新数据） | ✅ |
+| `add_score` | 添加成绩（deepcopy，返回新数据） | ✅ |
+| `check_score` | 查看某学生所有成绩 | ✅ |
+| `get_average` | 计算某学生平均分 | ✅ |
+| `max_subject_score` | 找某学科最高分学生 | ✅ |
+| `min_subject_score` | 找某学科最低分学生 | ✅ |
+| `search_student` | 按姓名模糊搜索 | ✅ |
+| `check_maxandmin_subject` | 某学生最高/最低分科目 | ✅ |
+| `rank_by_avg` | 按平均分排名打印 | ✅ |
+| `find_failing` | 查询不及格学生 | ✅ |
+| `total_avg` | 班级总平均分 | ✅ |
+| `report` | 打印成绩报告 | ✅ |
+
+### 题4 发现的新问题
+
+| 问题 | 说明 |
+|------|------|
+| f-string 变量写死 `f"第{1}名"` | 字面量 {1} 不是变量 i，所有排名显示"第1名" |
+| `subjects.value()` 少 s | 应为 `subjects.values()`，AttributeError |
+| `import grade_core` 依赖外部模块 | 新项目不应依赖旧文件，已改为 deepcopy |
+| `input()` 返回值未转 int | `score = input(...)` 应加 `int()` |
+| 函数返回值未 print | cli.py 中多处调了 return 函数但没打印结果 |
 
 ---
 
 ## ⏳ 待完成
 
-- [ ] 题 4：完整学生成绩管理系统（明天）
+- [x] 题 4：完整学生成绩管理系统
 - [ ] GitHub 发布流程（创建仓库、推送代码、打 tag week02）
 - [ ] 第 2 周复盘 markdown（review.md）
 
